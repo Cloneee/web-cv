@@ -19,6 +19,7 @@ export const TECH_TAGS: TechTag[] = [
   { name: "Kotlin", iconClass: "devicon-kotlin-plain", category: "language" },
   { name: "Rust", iconClass: "devicon-rust-original", category: "language" },
   { name: "Docker", iconClass: "devicon-docker-plain", category: "framework" },
+  { name: "React", iconClass: "devicon-react-original", category: "framework" },
   { name: "Ionic", iconClass: "devicon-ionic-original", category: "framework" },
   { name: "Tauri", iconClass: "devicon-tauri-plain", category: "framework" },
   { name: "Express", iconClass: "devicon-express-original", category: "framework" },
@@ -39,7 +40,7 @@ export const MILESTONES: MilestoneProject[] = [
       "Designed and delivered the first stable diagnostic baseline for a custom Android tablet connected to VCI hardware, including transport protocol handling, message lifecycle, and failure recovery for workshop conditions.",
     mainContribution:
       "Defined the communication architecture and implemented critical reliability layers (session control, error handling, and reconnect strategy) that accelerated onboarding for subsequent diagnostic features.",
-    stack: ["Ionic", "Angular", "Java"],
+    stack: ["Ionic", "Angular", "Java", "TypeScript"],
   },
   {
     id: "virtual-tool",
@@ -62,8 +63,18 @@ export const MILESTONES: MilestoneProject[] = [
     stack: ["Kotlin", "KMP"],
   },
   {
-    id: "system-admin-infrastructure",
+    id: "internal-tools",
     number: "4.",
+    title: "BUILT INTERNAL TOOLING FOR DIAGNOSTIC WORKFLOWS",
+    description:
+      "Designed and shipped a cross-platform desktop utility that streamlines day-to-day diagnostic work: encrypted device log decryption and beautification, file integrity checks, bundled ADB device interaction, and an embedded local viewer for the Passthru Virtual UI.",
+    mainContribution:
+      "Owned the tool end-to-end, from architecture to release: implemented the Rust backend (AES-256 log decryption, checksums, embedded HTTP server) behind a typed React frontend, bundled platform binaries with Tauri, and automated versioning and release notes to keep internal rollouts frictionless.",
+    stack: ["Tauri", "Rust", "React", "TypeScript"],
+  },
+  {
+    id: "system-admin-infrastructure",
+    number: "5.",
     title: "OPERATED COMPANY LOCAL SERVER AND NETWORK INFRASTRUCTURE",
     description:
       "Handled day-to-day system administration for local servers and enterprise network infrastructure, ensuring internal tools, shared services, and developer environments remained stable and available.",
