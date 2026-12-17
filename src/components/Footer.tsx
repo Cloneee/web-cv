@@ -6,7 +6,7 @@ export default function Footer() {
     >
       <div>
         <p className="font-serif text-2xl font-black text-black dark:text-white">
-          Hiring for a senior or lead role?
+          Hiring? Let's talk.
         </p>
         <p className="mt-2 text-sm">
           <a
@@ -23,7 +23,7 @@ export default function Footer() {
             Printable CV
           </a>
         </p>
-        <p className="mt-4">© 2026 Nguyen Thanh Huy. Aesthetic inspiration from Steve Jobs.</p>
+        <p className="mt-4">© 2026 Nguyen Thanh Huy</p>
       </div>
     </footer>
   );

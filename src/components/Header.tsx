@@ -23,7 +23,7 @@ export default function Header({ themeMode, onThemeModeChange }: HeaderProps) {
           NGUYEN THANH HUY
         </h1>
         <p className="mt-1 text-xs font-light tracking-[0.2em] text-gray-400 dark:text-neutral-400 sm:text-sm">
-          SENIOR AUTOMOTIVE SOFTWARE ENGINEER
+          FULL STACK ENGINEER · AUTOMOTIVE DIAGNOSTICS
         </p>
       </div>
 

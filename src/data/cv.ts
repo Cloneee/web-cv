@@ -18,7 +18,7 @@ export const CV = {
   website: "https://cv.nguyenthanhhuy.io.vn",
 
   summary:
-    "Full stack engineer building vehicle diagnostic software at Innova Electronics, from raw CAN and K-Line frames up to the Android tablet app, Kotlin Multiplatform SDK, desktop tooling and backend services. Built the Passthru Virtual Tool from scratch; patent application in progress.",
+    "Full stack engineer in vehicle diagnostics, from raw CAN and K-Line frames to the Android app, SDK, lab tooling and backend. Designed the field tracing system that cut critical bug fixes from 3–5 days to under 24 hours; sole engineer on the Passthru Virtual Tool (patent application in progress).",
 
   experience: [
     {
@@ -29,13 +29,13 @@ export const CV = {
       summary:
         "Diagnostic software for Innova's SDS50, SDS70, SDS100 and 7111 series scan tools.",
       highlights: [
-        "Built the Passthru Virtual Tool from scratch and led the 4-person team that delivered it: on-device and web clients, secure authentication and backend services. Used by automotive customers; patent application in progress with me as inventor.",
-        "Developed the Android tablet diagnostic app (Ionic, Angular) and its protocol library: OBD-II and OEM scans, DTC read and erase, live data and OEM special functions across 85+ vehicle makes, passenger cars and trucks.",
-        "Designed the VCI communication layer over USB and BLE: session control, error handling and reconnect strategy for unreliable workshop conditions.",
-        "Contributed to the SDK modernization in Kotlin and Kotlin Multiplatform, with cleaner module boundaries for multiple hardware generations.",
-        "Built a cross-platform desktop tool (Tauri, Rust, React) for encrypted log decryption, file integrity checks and ADB device access, with automated versioning and release notes.",
-        "Added structured device logging with per-operation tracing, so field bugs can be traced from the user's tap down to the raw CAN and K-Line frames.",
-        "Administered the office Linux servers and network (Docker, Nginx).",
+        "Sole engineer on the Passthru Virtual Tool: took the business analyst's requirements from paper to a live product, building on-device and web clients, secure authentication and backend services from scratch. Used by automotive customers; patent application in progress with me as inventor.",
+        "Led the 4-person team building the Android tablet diagnostic app (Ionic, Angular) and its protocol library: OBD-II and OEM scans, DTC read and erase, live data and OEM special functions across 85+ vehicle makes, passenger cars and trucks.",
+        "Designed the field logging and tracing system from scratch: every raw CAN and K-Line frame exchanged with the ECU, every screen and tap, and every app event is captured, AES-256 encrypted and uploaded automatically from tools in the field.",
+        "Cut critical field-bug turnaround from 3–5 days to under 24 hours: trace a failure from the user's taps to the exact ECU command, reproduce it in the lab and ship a hotfix.",
+        "Built the lab tooling used by QA, support and firmware to reproduce field bugs without the customer's vehicle: a log decryptor, a command sender that drives the scan tool over ADB and TCP, and a serial-to-TCP bridge to the VCI (Tauri, Rust, React, Kotlin).",
+        "Designed the VCI communication layer over USB and BLE (session control, error handling, reconnects) and contributed to the Kotlin Multiplatform SDK modernization.",
+        "Set up the office Linux servers and a Grafana and Loki observability stack for the Virtual Tool backend (Docker, Nginx).",
       ],
     },
     {
@@ -46,8 +46,7 @@ export const CV = {
       highlights: [
         "Solved a high-volume real-time request problem by configuring Apache and WebSockets, optimizing queries and adding caching.",
         "Ran load and stress tests on the servers (k6, Grafana) and played a key role in scaling the product and automating its tests.",
-        "Built new production features and APIs and maintained existing ones across React, Next.js and WordPress front ends and Go and Node.js back ends.",
-        "Cleaned up and optimized the PostgreSQL database, and wrote crawlers that gathered data from many sources for product insights.",
+        "Built and maintained features and APIs across React, Next.js, WordPress, Go and Node.js; optimized the PostgreSQL database and wrote data crawlers.",
       ],
     },
   ] satisfies CvJob[],
@@ -64,7 +63,7 @@ export const CV = {
     },
     {
       label: "Data and infra",
-      items: "PostgreSQL, MariaDB, MongoDB, Redis, InfluxDB, SQLite, Docker, Nginx, Linux, k6, Grafana",
+      items: "PostgreSQL, MariaDB, MongoDB, Redis, InfluxDB, SQLite, Docker, Nginx, Linux, Grafana, Loki, k6",
     },
   ],
 

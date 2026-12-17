@@ -4,8 +4,8 @@ const STRENGTHS = [
     body: "OBD-II, OEM scans, DTC read and erase, live data and special functions. I work from raw CAN and K-Line frames and OEM databases, so issues get traced to the exact request, not guessed.",
   },
   {
-    title: "Reliability in the field",
-    body: "Workshop conditions are hostile: flaky links, dropped VCIs, weak batteries. I design session control, reconnect strategies and structured logging that let a bug from one device be traced end to end.",
+    title: "Field bugs fixed in under 24 hours",
+    body: "I designed the logging and tracing system that captures every ECU frame, screen and tap from tools in the field. Critical bugs now go from customer report to hotfix in under 24 hours, down from 3–5 days.",
   },
   {
     title: "End-to-end ownership",
@@ -13,7 +13,7 @@ const STRENGTHS = [
   },
   {
     title: "Technical leadership",
-    body: "Led delivery of a cross-platform virtual tool: turned product scope into modules, aligned teams on integration, set security standards and reviewed the code that shipped.",
+    body: "Led the 4-person team behind the tablet diagnostics app: turned product scope into modules and reviewed the code that shipped. As the only engineer on the Passthru Virtual Tool, took it from requirements to a live product.",
   },
 ];
 

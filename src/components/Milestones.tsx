@@ -38,11 +38,7 @@ export default function Milestones({
             <h3 className="mt-4 text-sm font-semibold tracking-wide text-black dark:text-white">
               {milestone.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-neutral-400">{milestone.description}</p>
-            <p className="mt-4 text-[11px] font-semibold tracking-[0.18em] text-gray-500 dark:text-neutral-400">
-              MAIN CONTRIBUTION
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-neutral-400">{milestone.mainContribution}</p>
+            <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-neutral-400">{milestone.summary}</p>
             <p className="mt-4 text-[11px] font-semibold tracking-[0.18em] text-gray-500 dark:text-neutral-400">
               STACK USED
             </p>
