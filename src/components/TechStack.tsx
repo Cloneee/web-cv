@@ -6,6 +6,7 @@ type TechStackProps = {
 };
 
 export default function TechStack({ activeTech, onSelectTech }: TechStackProps) {
+  const domain = TECH_TAGS.filter((tag) => tag.category === "domain");
   const languages = TECH_TAGS.filter((tag) => tag.category === "language");
   const frameworksAndTools = TECH_TAGS.filter((tag) => tag.category === "framework");
 
@@ -46,6 +47,13 @@ export default function TechStack({ activeTech, onSelectTech }: TechStackProps) 
         </p>
 
         <p className="mt-8 text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
+          AUTOMOTIVE DOMAIN
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {domain.map((tech) => renderChip(tech.name))}
+        </div>
+
+        <p className="mt-10 text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
           LANGUAGES
         </p>
         <div className="mt-4 flex flex-wrap gap-3">

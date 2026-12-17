@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Intro from "./components/Intro";
+import Strengths from "./components/Strengths";
 import Philosophy from "./components/Philosophy";
 import TechStack from "./components/TechStack";
 import Milestones from "./components/Milestones";
@@ -71,6 +73,8 @@ function App() {
       <Header themeMode={themeMode} onThemeModeChange={setThemeMode} />
       <main>
         <Hero />
+        <Intro />
+        <Strengths />
         <Philosophy />
         <TechStack activeTech={activeTech} onSelectTech={handleSelectTech} />
         <Milestones activeTech={activeTech} onSelectTech={handleSelectTech} />

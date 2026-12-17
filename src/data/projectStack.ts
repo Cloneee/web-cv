@@ -1,7 +1,7 @@
 export type TechTag = {
   name: string;
   iconClass?: string;
-  category: "language" | "framework";
+  category: "domain" | "language" | "framework";
 };
 
 export type MilestoneProject = {
@@ -14,6 +14,12 @@ export type MilestoneProject = {
 };
 
 export const TECH_TAGS: TechTag[] = [
+  { name: "OBD-II", category: "domain" },
+  { name: "CAN", category: "domain" },
+  { name: "K-Line", category: "domain" },
+  { name: "OEM Special Functions", category: "domain" },
+  { name: "VCI / BLE / USB", category: "domain" },
+  { name: "Encrypted Logging", category: "domain" },
   { name: "TypeScript", iconClass: "devicon-typescript-plain", category: "language" },
   { name: "Java", iconClass: "devicon-java-plain", category: "language" },
   { name: "Kotlin", iconClass: "devicon-kotlin-plain", category: "language" },
@@ -40,7 +46,7 @@ export const MILESTONES: MilestoneProject[] = [
       "Designed and delivered the first stable diagnostic baseline for a custom Android tablet connected to VCI hardware, including transport protocol handling, message lifecycle, and failure recovery for workshop conditions.",
     mainContribution:
       "Defined the communication architecture and implemented critical reliability layers (session control, error handling, and reconnect strategy) that accelerated onboarding for subsequent diagnostic features.",
-    stack: ["Ionic", "Angular", "Java", "TypeScript"],
+    stack: ["Ionic", "Angular", "Java", "TypeScript", "OBD-II", "CAN", "K-Line", "OEM Special Functions", "VCI / BLE / USB"],
   },
   {
     id: "virtual-tool",
@@ -60,7 +66,7 @@ export const MILESTONES: MilestoneProject[] = [
       "Contributed to the SDK modernization initiative by migrating legacy business flows to Kotlin and introducing cleaner module boundaries to support multiple hardware generations and future service expansion.",
     mainContribution:
       "Reworked core business logic for maintainability, collaborated on architectural decisions for Kotlin Multiplatform readiness, and improved long-term extensibility without breaking existing integrations.",
-    stack: ["Kotlin", "KMP"],
+    stack: ["Kotlin", "KMP", "OBD-II", "CAN"],
   },
   {
     id: "internal-tools",
@@ -70,7 +76,7 @@ export const MILESTONES: MilestoneProject[] = [
       "Designed and shipped a cross-platform desktop utility that streamlines day-to-day diagnostic work: encrypted device log decryption and beautification, file integrity checks, bundled ADB device interaction, and an embedded local viewer for the Passthru Virtual UI.",
     mainContribution:
       "Owned the tool end-to-end, from architecture to release: implemented the Rust backend (AES-256 log decryption, checksums, embedded HTTP server) behind a typed React frontend, bundled platform binaries with Tauri, and automated versioning and release notes to keep internal rollouts frictionless.",
-    stack: ["Tauri", "Rust", "React", "TypeScript"],
+    stack: ["Tauri", "Rust", "React", "TypeScript", "Encrypted Logging"],
   },
   {
     id: "system-admin-infrastructure",
