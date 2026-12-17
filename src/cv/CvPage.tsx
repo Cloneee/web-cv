@@ -120,10 +120,11 @@ export default function CvPage() {
           <h1 className="text-[26px] font-bold tracking-tight">{CV.name}</h1>
           <p className="mt-0.5 text-[14px] font-medium">{CV.headline}</p>
           <p className="mt-1.5 text-neutral-700">
-            {CV.location} · {CV.phone} ·{" "}
+            {CV.location} ·{" "}
             <a href={`mailto:${CV.email}`} className={linkClass}>
               {CV.email}
-            </a>
+            </a>{" "}
+            ({CV.contactNote.toLowerCase()})
           </p>
           <p className="text-neutral-700">
             <a href={CV.linkedin} className={linkClass}>

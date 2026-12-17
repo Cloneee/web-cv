@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Strengths from "./components/Strengths";
-import Philosophy from "./components/Philosophy";
+import CaseStudy from "./components/CaseStudy";
 import TechStack from "./components/TechStack";
 import Milestones from "./components/Milestones";
 import Footer from "./components/Footer";
@@ -73,7 +73,7 @@ function App() {
       <main>
         <Hero />
         <Strengths />
-        <Philosophy />
+        <CaseStudy />
         <TechStack activeTech={activeTech} onSelectTech={handleSelectTech} />
         <Milestones activeTech={activeTech} onSelectTech={handleSelectTech} />
       </main>

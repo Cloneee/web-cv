@@ -9,7 +9,7 @@ export function renderCvMarkdown(): string {
     `- Location: ${CV.location}`,
     `- Work: ${CV.workPreference}`,
     `- Email: ${CV.email}`,
-    `- Phone: ${CV.phone}`,
+    `- Contact: ${CV.contactNote}`,
     `- LinkedIn: ${CV.linkedin}`,
     `- Website: ${CV.website}`,
     "",

@@ -13,7 +13,7 @@ export const CV = {
   location: "Ho Chi Minh City, Vietnam",
   workPreference: "Open to remote, hybrid or relocation · Vietnam, EU, US, Singapore",
   email: "contact@nguyenthanhhuy.io.vn",
-  phone: "+84 907 579 269 (Zalo)",
+  contactNote: "Please email first; phone and Zalo shared on request",
   linkedin: "https://www.linkedin.com/in/huy-nguy%E1%BB%85n-thanh-7a32b3212/",
   website: "https://cv.nguyenthanhhuy.io.vn",
 
@@ -45,7 +45,7 @@ export const CV = {
       period: "Sep 2022 – Sep 2023",
       highlights: [
         "Solved a high-volume real-time request problem by configuring Apache and WebSockets, optimizing queries and adding caching.",
-        "Ran load and stress tests on the servers (k6, Grafana) and played a key role in scaling the product and automating its tests.",
+        "Stress-tested the servers with k6, traced the bottleneck to database I/O and added a Redis read-through cache, making the feature up to 3x faster.",
         "Built and maintained features and APIs across React, Next.js, WordPress, Go and Node.js; optimized the PostgreSQL database and wrote data crawlers.",
       ],
     },

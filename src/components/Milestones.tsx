@@ -1,12 +1,13 @@
 import { MILESTONES } from "../data/projectStack";
 
-// Five milestones: three per row then two on large screens, so both rows fill the width
+// Three per row on a 6-column grid; a short last row stretches its cards so every row fills the width
 const spanClass = (index: number, total: number) => {
-  const firstRowCount = Math.ceil(total / 2);
+  const lastRowCount = total % 3;
+  const isInLastRow = lastRowCount > 0 && index >= total - lastRowCount;
   const isLastOfOddCount = total % 2 === 1 && index === total - 1;
   return [
     isLastOfOddCount ? "sm:col-span-2" : "",
-    index < firstRowCount ? "lg:col-span-2" : "lg:col-span-3",
+    !isInLastRow ? "lg:col-span-2" : lastRowCount === 2 ? "lg:col-span-3" : "lg:col-span-6",
   ].join(" ");
 };
 

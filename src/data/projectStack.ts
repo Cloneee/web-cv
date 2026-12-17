@@ -23,16 +23,23 @@ export const TECH_TAGS: TechTag[] = [
   { name: "Java", iconClass: "devicon-java-plain", category: "language" },
   { name: "Kotlin", iconClass: "devicon-kotlin-plain", category: "language" },
   { name: "Rust", iconClass: "devicon-rust-original", category: "language" },
+  { name: "Go", iconClass: "devicon-go-plain", category: "language" },
   { name: "Docker", iconClass: "devicon-docker-plain", category: "framework" },
   { name: "React", iconClass: "devicon-react-original", category: "framework" },
   { name: "Ionic", iconClass: "devicon-ionic-original", category: "framework" },
   { name: "Tauri", iconClass: "devicon-tauri-plain", category: "framework" },
+  { name: "Next.js", iconClass: "devicon-nextjs-plain", category: "framework" },
+  { name: "Node.js", iconClass: "devicon-nodejs-plain", category: "framework" },
   { name: "Express", iconClass: "devicon-express-original", category: "framework" },
   { name: "Angular", iconClass: "devicon-angular-plain", category: "framework" },
+  { name: "PostgreSQL", iconClass: "devicon-postgresql-plain", category: "framework" },
   { name: "MariaDB", iconClass: "devicon-mariadb-original", category: "framework" },
+  { name: "Redis", iconClass: "devicon-redis-plain", category: "framework" },
   { name: "KMP", iconClass: "devicon-kotlin-plain", category: "framework" },
   { name: "Linux", iconClass: "devicon-linux-plain", category: "framework" },
   { name: "Nginx", iconClass: "devicon-nginx-original", category: "framework" },
+  { name: "Grafana", iconClass: "devicon-grafana-plain", category: "framework" },
+  { name: "k6", category: "framework" },
   { name: "Networking", category: "framework" },
 ];
 
@@ -75,6 +82,14 @@ export const MILESTONES: MilestoneProject[] = [
     title: "OPERATED COMPANY LOCAL SERVER AND NETWORK INFRASTRUCTURE",
     summary:
       "Ran the office Linux servers and network that the team's tools and environments depend on.",
-    stack: ["Linux", "Docker", "Nginx", "Networking"],
+    stack: ["Linux", "Docker", "Nginx", "Grafana", "Networking"],
+  },
+  {
+    id: "kie-performance",
+    number: "6.",
+    title: "MADE A REAL-TIME WEB PRODUCT UP TO 3X FASTER",
+    summary:
+      "At Kie.IO, stress-tested the servers with k6, traced the bottleneck to database I/O and added a Redis read-through cache.",
+    stack: ["Go", "Node.js", "Next.js", "React", "PostgreSQL", "Redis", "k6", "Grafana"],
   },
 ];
