@@ -1,5 +1,15 @@
 import { MILESTONES } from "../data/projectStack";
 
+// Five milestones: three per row then two on large screens, so both rows fill the width
+const spanClass = (index: number, total: number) => {
+  const firstRowCount = Math.ceil(total / 2);
+  const isLastOfOddCount = total % 2 === 1 && index === total - 1;
+  return [
+    isLastOfOddCount ? "sm:col-span-2" : "",
+    index < firstRowCount ? "lg:col-span-2" : "lg:col-span-3",
+  ].join(" ");
+};
+
 type MilestonesProps = {
   activeTech: string | null;
   onSelectTech: (tech: string) => void;
@@ -14,11 +24,11 @@ export default function Milestones({
       id="milestones"
       className="border-t border-gray-100 px-6 py-16 dark:border-white/10 sm:px-10 md:px-16 md:py-24"
     >
-      <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
-        {MILESTONES.map((milestone) => (
+      <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-6">
+        {MILESTONES.map((milestone, index) => (
           <article
             key={milestone.id}
-            className={`rounded-2xl border border-transparent p-6 transition-all duration-200 ${
+            className={`${spanClass(index, MILESTONES.length)} rounded-2xl border border-transparent p-6 transition-all duration-200 ${
               activeTech && !milestone.stack.includes(activeTech) ? "opacity-35" : "opacity-100"
             }`}
           >

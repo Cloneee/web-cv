@@ -3,6 +3,7 @@ const NAV_LINKS = [
   { label: "STRENGTHS", href: "#strengths" },
   { label: "STACK", href: "#stack" },
   { label: "MILESTONES", href: "#milestones" },
+  { label: "CV", href: "/cv/" },
 ];
 
 type ThemeMode = "light" | "dark" | "system";
