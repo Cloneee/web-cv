@@ -89,7 +89,7 @@ export const MILESTONES: MilestoneProject[] = [
     number: "6.",
     title: "MADE A REAL-TIME WEB PRODUCT UP TO 3X FASTER",
     summary:
-      "At Kie.IO, stress-tested the servers with k6, traced the bottleneck to database I/O and added a Redis read-through cache.",
+      "At Kie.IO, stress-tested the servers with k6, found that each submission ran its own database insert, and queued submissions in Redis to save them in one batch.",
     stack: ["Go", "Node.js", "Next.js", "React", "PostgreSQL", "Redis", "k6", "Grafana"],
   },
 ];

@@ -46,7 +46,7 @@ export const CV = {
       period: "Sep 2022 – Sep 2023",
       highlights: [
         "Handled high-volume real-time requests by tuning Apache and WebSockets, optimizing queries and caching.",
-        "Stress-tested the servers with k6, traced the bottleneck to database I/O and added a Redis read-through cache, making the feature up to 3x faster.",
+        "Stress-tested the servers with k6, found that each submission ran its own database insert, and queued submissions in Redis to save them in one batch, making the feature up to 3x faster.",
         "Built and maintained features and APIs across React, Next.js, WordPress, Go and Node.js; optimized the PostgreSQL database and wrote data crawlers.",
       ],
     },
