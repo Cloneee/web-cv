@@ -29,13 +29,14 @@ export const CV = {
       summary:
         "Diagnostic software for Innova's SDS50, SDS70, SDS100 and 7111 series scan tools.",
       highlights: [
-        "Sole engineer on the Passthru Virtual Tool: took the business analyst's requirements from paper to a live product, building on-device and web clients, secure authentication and backend services from scratch. Used by automotive customers; patent application in progress with me as inventor.",
-        "Led the 4-person team building the Android tablet diagnostic app (Ionic, Angular) and its protocol library: OBD-II and OEM scans, DTC read and erase, live data and OEM special functions across 85+ vehicle makes, passenger cars and trucks.",
+        "Sole engineer on the Passthru Virtual Tool: took the business analyst's requirements from paper to a live product, building on-device and web clients, an encrypted API and backend services from scratch. Used by automotive customers; patent application in progress with me as inventor.",
+        "Led the 4-person team building the Android tablet diagnostic app (Ionic, Angular) and its protocol library: OBD-II and OEM scans, DTCs, live data and special functions across 85+ makes; reviewed the team's merge requests.",
         "Designed the field logging and tracing system from scratch: every raw CAN and K-Line frame exchanged with the ECU, every screen and tap, and every app event is captured, AES-256 encrypted and uploaded automatically from tools in the field.",
         "Cut critical field-bug turnaround from 3–5 days to under 24 hours: trace a failure from the user's taps to the exact ECU command, reproduce it in the lab and ship a hotfix.",
         "Built the lab tooling used by QA, support and firmware to reproduce field bugs without the customer's vehicle: a log decryptor, a command sender that drives the scan tool over ADB and TCP, and a serial-to-TCP bridge to the VCI (Tauri, Rust, React, Kotlin).",
-        "Designed the VCI communication layer over USB and BLE (session control, error handling, reconnects) and contributed to the Kotlin Multiplatform SDK modernization.",
-        "Set up the office Linux servers and a Grafana and Loki observability stack for the Virtual Tool backend (Docker, Nginx).",
+        "Designed the VCI communication layer over USB and BLE (session control, error handling, reconnects) and contributed to the Kotlin Multiplatform SDK. Wrote 230+ of the protocol library's 640 unit and integration tests.",
+        "Wrote the threat model for the Virtual Tool API and built its controls: AES-256-GCM payload encryption, replay protection, Redis-backed rate limits, daily quotas and row caps, failing closed when the replay store is down.",
+        "Built CI/CD and releases: multi-arch Docker builds with Kaniko, release-candidate promotion without rebuilding, signed auto-updates for the command sender; office Linux servers and Grafana and Loki observability.",
       ],
     },
     {
@@ -44,7 +45,7 @@ export const CV = {
       location: "Ho Chi Minh City, Vietnam",
       period: "Sep 2022 – Sep 2023",
       highlights: [
-        "Solved a high-volume real-time request problem by configuring Apache and WebSockets, optimizing queries and adding caching.",
+        "Handled high-volume real-time requests by tuning Apache and WebSockets, optimizing queries and caching.",
         "Stress-tested the servers with k6, traced the bottleneck to database I/O and added a Redis read-through cache, making the feature up to 3x faster.",
         "Built and maintained features and APIs across React, Next.js, WordPress, Go and Node.js; optimized the PostgreSQL database and wrote data crawlers.",
       ],
@@ -59,11 +60,11 @@ export const CV = {
     { label: "Languages", items: "TypeScript, JavaScript, Kotlin, Java, Rust, Go" },
     {
       label: "Frameworks",
-      items: "Angular, Ionic, React, Next.js, Node.js, Express, Kotlin Multiplatform, Tauri",
+      items: "Angular, Ionic, React, Next.js, Node.js, Express, Kotlin Multiplatform, Tauri, Vitest, Karma",
     },
     {
       label: "Data and infra",
-      items: "PostgreSQL, MariaDB, MongoDB, Redis, InfluxDB, SQLite, Docker, Nginx, Linux, Grafana, Loki, k6",
+      items: "PostgreSQL, MariaDB, MongoDB, Redis, InfluxDB, SQLite, Docker, Nginx, Linux, Grafana, Loki",
     },
   ],
 

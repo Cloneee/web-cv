@@ -57,7 +57,7 @@ export const MILESTONES: MilestoneProject[] = [
     number: "2.",
     title: "SOLE ENGINEER ON THE PASSTHRU VIRTUAL TOOL",
     summary:
-      "As the only engineer, took the Virtual Tool from the BA's requirements to a live product: device and web clients, auth and backend; patent application in progress.",
+      "As the only engineer, took the Virtual Tool from the BA's requirements to a live product: device and web clients, encrypted API and backend; patent application in progress.",
     stack: ["Ionic", "Angular", "Express", "MariaDB", "Docker"],
   },
   {
