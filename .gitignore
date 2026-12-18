@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 cv-questions.md
 cv-questions-2.md
+
+# job crawler output (cache and crawled results)
+scripts/job-crawler/out/
