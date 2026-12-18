@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Strengths from "./components/Strengths";
@@ -14,36 +14,25 @@ const THEME_STORAGE_KEY = "theme-mode";
 
 function App() {
   const [activeTech, setActiveTech] = useState<string | null>(null);
-  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
-    if (typeof window === "undefined") {
-      return "system";
-    }
+  // Starts from the prerendered defaults so hydration matches; the saved theme is read before paint
+  const [themeMode, setThemeMode] = useState<ThemeMode | null>(null);
+  const [isSystemDark, setIsSystemDark] = useState(false);
 
+  useLayoutEffect(() => {
     const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (savedTheme === "light" || savedTheme === "dark" || savedTheme === "system") {
-      return savedTheme;
-    }
-
-    return "system";
-  });
-
-  const [isSystemDark, setIsSystemDark] = useState<boolean>(() => {
-    if (typeof window === "undefined") {
-      return false;
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+    setThemeMode(
+      savedTheme === "light" || savedTheme === "dark" || savedTheme === "system"
+        ? savedTheme
+        : "system",
+    );
+    setIsSystemDark(window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }, []);
 
   const handleSelectTech = (tech: string) => {
     setActiveTech((current) => (current === tech ? null : tech));
   };
 
   useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleMediaQuery = (event: MediaQueryListEvent) => {
       setIsSystemDark(event.matches);
@@ -56,7 +45,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (typeof document === "undefined") {
+    if (themeMode === null) {
       return;
     }
 
@@ -69,7 +58,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white text-black transition-colors dark:bg-neutral-950 dark:text-neutral-100">
-      <Header themeMode={themeMode} onThemeModeChange={setThemeMode} />
+      <Header themeMode={themeMode ?? "system"} onThemeModeChange={setThemeMode} />
       <main>
         <Hero />
         <Strengths />

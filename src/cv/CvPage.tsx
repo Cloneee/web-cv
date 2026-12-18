@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 import { CV } from "../data/cv";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -33,9 +33,10 @@ const toolButtonActiveClass = `${toolButtonBase} border-black bg-black text-whit
 
 export default function CvPage() {
   const [isFitWidth, setIsFitWidth] = useState(true);
-  const [zoom, setZoom] = useState(fitWidthZoom);
+  // 1 matches the prerendered HTML; the fit-width zoom is applied before first paint
+  const [zoom, setZoom] = useState(1);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isFitWidth) {
       return;
     }

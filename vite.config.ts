@@ -1,8 +1,10 @@
+import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { defineConfig, loadEnv, type Plugin } from "vite";
+import { createServer, defineConfig, loadEnv, type Plugin, type ResolvedConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { renderCvMarkdown, renderLlmsTxt } from "./src/data/cvMarkdown.ts";
+import { buildJsonLd, renderRobotsTxt, renderSitemap } from "./src/data/seo.ts";
 
 const normalizeBasePath = (value: string): string => {
   const trimmedValue = value.trim();
@@ -16,9 +18,13 @@ const normalizeBasePath = (value: string): string => {
 
 type CvMarkdownModule = typeof import("./src/data/cvMarkdown.ts");
 
+const buildDate = new Date().toISOString().slice(0, 10);
+
 const TEXT_FILES: Record<string, (mod: CvMarkdownModule) => string> = {
   "cv.md": (mod) => mod.renderCvMarkdown(),
   "llms.txt": (mod) => mod.renderLlmsTxt(),
+  "robots.txt": () => renderRobotsTxt(),
+  "sitemap.xml": () => renderSitemap(buildDate),
 };
 
 // Generates /cv.md and /llms.txt from src/data/cv.ts so the AI-readable CV never drifts
@@ -51,6 +57,62 @@ function cvTextFiles(): Plugin {
   };
 }
 
+function structuredData(): Plugin {
+  return {
+    name: "structured-data",
+    transformIndexHtml(_html, ctx) {
+      const pagePath = ctx.path.replace(/index\.html$/, "");
+      return [
+        {
+          tag: "script",
+          attrs: { type: "application/ld+json" },
+          children: buildJsonLd(pagePath, buildDate),
+          injectTo: "head",
+        },
+      ];
+    },
+  };
+}
+
+// Renders each page to static HTML after the client build, so crawlers and AI agents that
+// don't run JavaScript still get the full CV. main.tsx hydrates it in the browser.
+function prerender(): Plugin {
+  let config: ResolvedConfig;
+  return {
+    name: "prerender",
+    apply: "build",
+    configResolved(resolved) {
+      config = resolved;
+    },
+    async closeBundle() {
+      const server = await createServer({
+        configFile: false,
+        root: config.root,
+        logLevel: "error",
+        appType: "custom",
+        server: { middlewareMode: true, hmr: false, ws: false },
+        plugins: [react()],
+      });
+      try {
+        const { PAGE_RENDERERS } = (await server.ssrLoadModule("/src/entry-server.tsx")) as {
+          PAGE_RENDERERS: Record<string, () => string>;
+        };
+        for (const [page, render] of Object.entries(PAGE_RENDERERS)) {
+          const file = resolve(config.root, config.build.outDir, page);
+          const html = await readFile(file, "utf8");
+          const placeholder = '<div id="root"></div>';
+          if (!html.includes(placeholder)) {
+            throw new Error(`prerender: ${placeholder} not found in ${page}`);
+          }
+          await writeFile(file, html.replace(placeholder, `<div id="root">${render()}</div>`));
+        }
+      } finally {
+        await server.close();
+      }
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -58,7 +120,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: normalizeBasePath(base),
-    plugins: [react(), tailwindcss(), cvTextFiles()],
+    plugins: [react(), tailwindcss(), cvTextFiles(), structuredData(), prerender()],
     build: {
       rollupOptions: {
         input: {
