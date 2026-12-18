@@ -18,7 +18,7 @@ export const CV = {
   website: "https://cv.nguyenthanhhuy.io.vn",
 
   summary:
-    "Full stack engineer in vehicle diagnostics, from raw CAN and K-Line frames to the Android app, SDK, lab tooling and backend. Designed the field tracing system that cut critical bug fixes from 3–5 days to under 24 hours; sole engineer on the Passthru Virtual Tool (patent application in progress).",
+    "Full stack engineer at the Vietnam subsidiary of a US automotive diagnostics company, working from raw CAN and K-Line frames to the Android app, SDK, lab tooling and backend. Designed the field tracing system that cut critical bug fixes from 3–5 days to under 24 hours; sole engineer on the Passthru Virtual Tool (patent application in progress).",
 
   experience: [
     {
@@ -27,7 +27,7 @@ export const CV = {
       location: "Ho Chi Minh City, Vietnam",
       period: "Jan 2024 – Present",
       summary:
-        "Diagnostic software for Innova's SDS50, SDS70, SDS100 and 7111 series scan tools.",
+        "Vietnam subsidiary of a US scan tool maker based in California. Diagnostic software for its SDS50, SDS70, SDS100 and 7111 series scan tools.",
       highlights: [
         "Sole engineer on the Passthru Virtual Tool: took the business analyst's requirements from paper to a live product, building on-device and web clients, an encrypted API and backend services from scratch. Used by automotive customers; patent application in progress with me as inventor.",
         "Led the 4-person team building the Android tablet diagnostic app (Ionic, Angular) and its protocol library: OBD-II and OEM scans, DTCs, live data and special functions across 85+ makes; reviewed the team's merge requests.",

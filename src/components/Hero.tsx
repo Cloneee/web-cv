@@ -18,7 +18,7 @@ export default function Hero() {
             I build the software between the vehicle and the technician.
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-gray-600 dark:text-neutral-300 sm:text-base md:mx-0">
-            Full stack engineer in automotive diagnostics. I turn raw CAN and K-Line traffic, OEM
+            Full stack engineer at the Vietnam subsidiary of Innova Electronics, a US automotive diagnostics company. I turn raw CAN and K-Line traffic, OEM
             special functions and VCI hardware into tools workshops trust: from the protocol layer
             and SDK up to the tablet app, desktop tooling and the servers behind them.
           </p>
