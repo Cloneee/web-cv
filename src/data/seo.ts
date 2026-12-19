@@ -1,6 +1,6 @@
 import { CV } from "./cv.ts";
 
-export const SITE_PAGES = ["/", "/cv/"];
+export const SITE_PAGES = ["/", "/cv/", "/case-studies/field-tracing/"];
 
 const currentJob = CV.experience[0];
 

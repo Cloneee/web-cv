@@ -1,29 +1,33 @@
 import { CV } from "../data/cv";
+import type { ThemeMode } from "../hooks/useThemeMode";
 
 const NAV_LINKS = [
-  { label: "ABOUT", href: "#about" },
-  { label: "STRENGTHS", href: "#strengths" },
-  { label: "STACK", href: "#stack" },
-  { label: "MILESTONES", href: "#milestones" },
+  { label: "ABOUT", href: "/#about" },
+  { label: "STRENGTHS", href: "/#strengths" },
+  { label: "CASE STUDY", href: "/#case-study" },
+  { label: "STACK", href: "/#stack" },
+  { label: "MILESTONES", href: "/#milestones" },
   { label: "CV", href: "/cv/" },
 ];
-
-type ThemeMode = "light" | "dark" | "system";
 
 type HeaderProps = {
   themeMode: ThemeMode;
   onThemeModeChange: (mode: ThemeMode) => void;
+  // Subpages carry their own <h1>
+  isHome?: boolean;
 };
 
 const THEME_OPTIONS: ThemeMode[] = ["light", "dark", "system"];
 
-export default function Header({ themeMode, onThemeModeChange }: HeaderProps) {
+export default function Header({ themeMode, onThemeModeChange, isHome = false }: HeaderProps) {
+  const NameTag = isHome ? "h1" : "p";
+
   return (
     <header className="flex items-start justify-between gap-6 px-6 py-8 sm:px-10 md:px-16 md:py-10">
       <div>
-        <h1 className="font-serif text-2xl font-bold tracking-tight sm:text-3xl">
-          NGUYEN THANH HUY
-        </h1>
+        <NameTag className="font-serif text-2xl font-bold tracking-tight sm:text-3xl">
+          <a href="/">NGUYEN THANH HUY</a>
+        </NameTag>
         <p className="mt-1 text-xs font-light tracking-[0.2em] text-gray-400 dark:text-neutral-400 sm:text-sm">
           {CV.headline.toUpperCase()}
         </p>

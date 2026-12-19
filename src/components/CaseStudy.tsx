@@ -23,7 +23,10 @@ const STEPS = [
 
 export default function CaseStudy() {
   return (
-    <section className="border-t border-gray-100 px-6 py-16 dark:border-white/10 sm:px-10 md:px-16 md:py-24">
+    <section
+      id="case-study"
+      className="border-t border-gray-100 px-6 py-16 dark:border-white/10 sm:px-10 md:px-16 md:py-24"
+    >
       <div className="mx-auto max-w-6xl">
         <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
           HOW I FIX FIELD BUGS
@@ -54,6 +57,13 @@ export default function CaseStudy() {
             </li>
           ))}
         </ol>
+
+        <a
+          href="/case-studies/field-tracing/"
+          className="mt-8 inline-block rounded-full border border-black px-6 py-3 text-xs font-semibold tracking-wider transition-colors hover:bg-black hover:text-white dark:border-white dark:hover:bg-white dark:hover:text-black"
+        >
+          READ THE FULL CASE STUDY →
+        </a>
       </div>
     </section>
   );

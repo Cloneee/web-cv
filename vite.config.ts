@@ -126,6 +126,7 @@ export default defineConfig(({ mode }) => {
         input: {
           main: resolve(import.meta.dirname, "index.html"),
           cv: resolve(import.meta.dirname, "cv/index.html"),
+          fieldTracing: resolve(import.meta.dirname, "case-studies/field-tracing/index.html"),
         },
       },
     },
