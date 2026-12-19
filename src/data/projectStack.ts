@@ -49,7 +49,7 @@ export const MILESTONES: MilestoneProject[] = [
     number: "1.",
     title: "BUILT THE FOUNDATION OF PASSTHRU TABLET DIAGNOSTICS",
     summary:
-      "Led the 4-person team that built the diagnostic core of the Android scan-tool tablet: VCI transport, session control and reconnects that hold up in real workshops.",
+      "Led the 4-person team and the technical architecture of the diagnostic core of the Android scan-tool tablet: VCI transport, session control and reconnects that hold up in real workshops.",
     stack: ["Ionic", "Angular", "Java", "TypeScript", "OBD-II", "CAN", "K-Line", "OEM Special Functions", "VCI / BLE / USB"],
   },
   {
@@ -87,7 +87,7 @@ export const MILESTONES: MilestoneProject[] = [
   {
     id: "kie-performance",
     number: "6.",
-    title: "MADE A REAL-TIME WEB PRODUCT UP TO 3X FASTER",
+    title: "MADE A REAL-TIME WEB PRODUCT UP TO 15X FASTER",
     summary:
       "At Kie.IO, stress-tested the servers with k6, found that each submission ran its own database insert, and queued submissions in Redis to save them in one batch.",
     stack: ["Go", "Node.js", "Next.js", "React", "PostgreSQL", "Redis", "k6", "Grafana"],

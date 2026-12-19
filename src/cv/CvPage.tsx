@@ -3,11 +3,11 @@ import { CV } from "../data/cv";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-4 break-inside-avoid-page">
+    <section className="mt-3 break-inside-avoid-page">
       <h2 className="border-b border-black pb-0.5 text-[13px] font-bold tracking-[0.12em] uppercase">
         {title}
       </h2>
-      <div className="mt-2">{children}</div>
+      <div className="mt-1.5">{children}</div>
     </section>
   );
 }
@@ -124,8 +124,7 @@ export default function CvPage() {
             {CV.location} ·{" "}
             <a href={`mailto:${CV.email}`} className={linkClass}>
               {CV.email}
-            </a>{" "}
-            ({CV.contactNote.toLowerCase()})
+            </a>
           </p>
           <p className="text-neutral-700">
             <a href={CV.linkedin} className={linkClass}>
@@ -145,7 +144,7 @@ export default function CvPage() {
 
         <Section title="Experience">
           {CV.experience.map((job) => (
-            <article key={job.company} className="mb-3 break-inside-avoid last:mb-0">
+            <article key={job.company} className="mb-2 break-inside-avoid last:mb-0">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-bold">
                   {job.title}, {job.company}
@@ -156,10 +155,16 @@ export default function CvPage() {
                 {job.location}
                 {job.summary ? ` · ${job.summary}` : ""}
               </p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                {job.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
+              <ul className="mt-0.5 list-disc pl-5">
+                {job.highlights.map((item) =>
+                  typeof item === "string" ? (
+                    <li key={item}>{item}</li>
+                  ) : (
+                    <li key={item.label}>
+                      <span className="font-bold">{item.label}:</span> {item.text}
+                    </li>
+                  ),
+                )}
               </ul>
             </article>
           ))}

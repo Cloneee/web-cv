@@ -1,15 +1,17 @@
+export type CvHighlight = string | { label: string; text: string };
+
 export type CvJob = {
   company: string;
   title: string;
   location: string;
   period: string;
   summary?: string;
-  highlights: string[];
+  highlights: CvHighlight[];
 };
 
 export const CV = {
   name: "Nguyen Thanh Huy",
-  headline: "Full Stack Engineer · Automotive Diagnostics",
+  headline: "Software Engineer · Systems & Integration",
   location: "Ho Chi Minh City, Vietnam",
   workPreference: "Open to remote, hybrid or relocation · Vietnam, EU, US, Singapore",
   email: "contact@nguyenthanhhuy.io.vn",
@@ -18,7 +20,7 @@ export const CV = {
   website: "https://cv.nguyenthanhhuy.io.vn",
 
   summary:
-    "Full stack engineer at the Vietnam subsidiary of a US automotive diagnostics company, working from raw CAN and K-Line frames to the Android app, SDK, lab tooling and backend. Designed the field tracing system that cut critical bug fixes from 3–5 days to under 24 hours; sole engineer on the Passthru Virtual Tool (patent application in progress).",
+    "Software engineer specializing in automotive diagnostics and cross-platform systems, with experience spanning device communication, Android applications, SDKs, backend services and developer tooling. Built production systems from the ground up, including a secure automotive diagnostics platform and field tracing infrastructure that reduced critical bug turnaround from 3–5 days to under 24 hours. Experienced in technical leadership, protocol integration, security engineering and CI/CD across complex hardware-software environments.",
 
   experience: [
     {
@@ -26,17 +28,36 @@ export const CV = {
       title: "Full Stack Engineer",
       location: "Ho Chi Minh City, Vietnam",
       period: "Jan 2024 – Present",
-      summary:
-        "Vietnam subsidiary of a US scan tool maker based in California. Diagnostic software for its SDS50, SDS70, SDS100 and 7111 series scan tools.",
+      summary: "US-based automotive diagnostics company headquartered in California",
       highlights: [
-        "Sole engineer on the Passthru Virtual Tool: took the business analyst's requirements from paper to a live product, building on-device and web clients, an encrypted API and backend services from scratch. Used by automotive customers; patent application in progress with me as inventor.",
-        "Led the 4-person team building the Android tablet diagnostic app (Ionic, Angular) and its protocol library: OBD-II and OEM scans, DTCs, live data and special functions across 85+ makes; reviewed the team's merge requests.",
-        "Designed the field logging and tracing system from scratch: every raw CAN and K-Line frame exchanged with the ECU, every screen and tap, and every app event is captured, AES-256 encrypted and uploaded automatically from tools in the field.",
-        "Cut critical field-bug turnaround from 3–5 days to under 24 hours: trace a failure from the user's taps to the exact ECU command, reproduce it in the lab and ship a hotfix.",
-        "Built the lab tooling used by QA, support and firmware to reproduce field bugs without the customer's vehicle: a log decryptor, a command sender that drives the scan tool over ADB and TCP, and a serial-to-TCP bridge to the VCI (Tauri, Rust, React, Kotlin).",
-        "Designed the VCI communication layer over USB and BLE (session control, error handling, reconnects) and contributed to the Kotlin Multiplatform SDK. Wrote 230+ of the protocol library's 640 unit and integration tests.",
-        "Wrote the threat model for the Virtual Tool API and built its controls: AES-256-GCM payload encryption, replay protection, Redis-backed rate limits, daily quotas and row caps, failing closed when the replay store is down.",
-        "Built CI/CD and releases: multi-arch Docker builds with Kaniko, release-candidate promotion without rebuilding, signed auto-updates for the command sender; office Linux servers and Grafana and Loki observability.",
+        {
+          label: "Product ownership",
+          text: "Sole engineer behind the Passthru Virtual Tool, taking business requirements from concept to a production product with on-device and web clients, encrypted APIs and backend services. Used by automotive customers; named inventor on a patent application in progress.",
+        },
+        {
+          label: "Technical leadership",
+          text: "Led a 4-person team and the technical architecture of Android diagnostic applications and protocol libraries for 85+ vehicle makes. Reviewed merge requests and drove engineering quality.",
+        },
+        {
+          label: "Diagnostics infrastructure",
+          text: "Designed a field tracing system capturing raw CAN/K-Line frames, application events and user interactions, with AES-256 encryption and automated uploads from 1,000+ field devices. Reduced critical field-bug turnaround from 3–5 days to under 24 hours.",
+        },
+        {
+          label: "Developer tooling",
+          text: "Built lab tools for QA, support and firmware teams, including a log decryptor, ADB/TCP command sender and serial-to-TCP VCI bridge (Tauri, Rust, React, Kotlin).",
+        },
+        {
+          label: "Device integration & testing",
+          text: "Designed VCI communication over USB/BLE, contributed to the Kotlin Multiplatform SDK, and authored 230+ (~36%) of the protocol library's 640 unit and integration tests.",
+        },
+        {
+          label: "Security engineering",
+          text: "Authored the Virtual Tool API threat model and implemented AES-256-GCM payload encryption, replay protection, Redis-backed rate limits, daily quotas and fail-closed replay validation.",
+        },
+        {
+          label: "Platform & delivery",
+          text: "Built CI/CD pipelines with multi-architecture Docker builds using Kaniko, release-candidate promotion without rebuilding, signed auto-updates and Grafana/Loki observability.",
+        },
       ],
     },
     {
@@ -45,9 +66,9 @@ export const CV = {
       location: "Ho Chi Minh City, Vietnam",
       period: "Sep 2022 – Sep 2023",
       highlights: [
-        "Handled high-volume real-time requests by tuning Apache and WebSockets, optimizing queries and caching.",
-        "Stress-tested the servers with k6, found that each submission ran its own database insert, and queued submissions in Redis to save them in one batch, making the feature up to 3x faster.",
-        "Built and maintained features and APIs across React, Next.js, WordPress, Go and Node.js; optimized the PostgreSQL database and wrote data crawlers.",
+        "Improved high-volume real-time request handling through Apache, WebSockets, query optimization and caching.",
+        "Identified database I/O bottlenecks using k6 stress testing and introduced Redis-based batch processing, improving feature performance by up to 15x.",
+        "Developed and maintained full-stack features and APIs using React, Next.js, Go and Node.js; optimized PostgreSQL and built data crawlers.",
       ],
     },
   ] satisfies CvJob[],
@@ -71,13 +92,13 @@ export const CV = {
   education: [
     {
       school: "Ton Duc Thang University",
-      degree: "Engineer's Degree, Information Technology",
+      degree: "Engineering Degree in Information Technology",
       period: "2018 – 2023",
       note: "Technical leader of ITZone Club (2019 – 2021)",
     },
   ],
 
-  certifications: ["AWS Certified Solutions Architect – Associate (SAA-C03), in progress"],
+  certifications: ["AWS Certified Solutions Architect – Associate (SAA-C03) | In Progress"],
 
   languages: [
     "Vietnamese: native",

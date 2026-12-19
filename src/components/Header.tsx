@@ -1,3 +1,5 @@
+import { CV } from "../data/cv";
+
 const NAV_LINKS = [
   { label: "ABOUT", href: "#about" },
   { label: "STRENGTHS", href: "#strengths" },
@@ -23,7 +25,7 @@ export default function Header({ themeMode, onThemeModeChange }: HeaderProps) {
           NGUYEN THANH HUY
         </h1>
         <p className="mt-1 text-xs font-light tracking-[0.2em] text-gray-400 dark:text-neutral-400 sm:text-sm">
-          FULL STACK ENGINEER · AUTOMOTIVE DIAGNOSTICS
+          {CV.headline.toUpperCase()}
         </p>
       </div>
 

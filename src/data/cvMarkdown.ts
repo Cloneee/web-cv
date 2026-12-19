@@ -1,4 +1,7 @@
-import { CV } from "./cv.ts";
+import { CV, type CvHighlight } from "./cv.ts";
+
+const formatHighlight = (item: CvHighlight) =>
+  typeof item === "string" ? item : `**${item.label}:** ${item.text}`;
 
 export function renderCvMarkdown(): string {
   const lines = [
@@ -26,7 +29,7 @@ export function renderCvMarkdown(): string {
     if (job.summary) {
       lines.push(job.summary, "");
     }
-    lines.push(...job.highlights.map((item) => `- ${item}`), "");
+    lines.push(...job.highlights.map((item) => `- ${formatHighlight(item)}`), "");
   }
 
   lines.push("## Skills", "", ...CV.skills.map((s) => `- **${s.label}:** ${s.items}`), "");
