@@ -1,3 +1,7 @@
+import { CV } from "../data/cv";
+
+const linkClass = "underline underline-offset-4 hover:text-black dark:hover:text-white";
+
 export default function Footer() {
   return (
     <footer
@@ -9,17 +13,15 @@ export default function Footer() {
           Hiring? Let's talk.
         </p>
         <p className="mt-2 text-sm">
-          <a
-            href="mailto:contact@nguyenthanhhuy.io.vn"
-            className="underline underline-offset-4 hover:text-black dark:hover:text-white"
-          >
-            contact@nguyenthanhhuy.io.vn
+          <a href={`mailto:${CV.email}`} className={linkClass}>
+            {CV.email}
           </a>
           {" · "}
-          <a
-            href="/cv/"
-            className="underline underline-offset-4 hover:text-black dark:hover:text-white"
-          >
+          <a href={CV.linkedin} className={linkClass} rel="me noopener" target="_blank">
+            LinkedIn
+          </a>
+          {" · "}
+          <a href="/cv/" className={linkClass}>
             Printable CV
           </a>
         </p>

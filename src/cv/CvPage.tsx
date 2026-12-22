@@ -59,7 +59,10 @@ export default function CvPage() {
             ← Web CV
           </a>
 
-          <div className="order-last flex w-full items-center justify-center gap-1.5 sm:order-none sm:w-auto" aria-label="Zoom">
+          <div
+            className="order-last flex w-full items-center justify-center gap-1.5 sm:order-none sm:w-auto"
+            aria-label="Zoom"
+          >
             <button
               type="button"
               onClick={() => changeZoom(-ZOOM_STEP)}
@@ -116,7 +119,8 @@ export default function CvPage() {
 
       <main
         style={{ zoom }}
-        className="cv-paper mx-auto max-w-[210mm] bg-white px-[16mm] py-[14mm] text-[12.5px] leading-snug text-black shadow-sm print:max-w-none print:p-0 print:shadow-none">
+        className="cv-paper mx-auto max-w-[210mm] bg-white px-[16mm] py-[14mm] text-[12.5px] leading-snug text-black shadow-sm print:max-w-none print:p-0 print:shadow-none"
+      >
         <header className="text-center">
           <h1 className="text-[26px] font-bold tracking-tight">{CV.name}</h1>
           <p className="mt-0.5 text-[14px] font-medium">{CV.headline}</p>
@@ -198,7 +202,7 @@ export default function CvPage() {
           ))}
         </Section>
 
-        <Section title="Certifications and languages">
+        <Section title={CV.certifications.length ? "Certifications and languages" : "Languages"}>
           <ul className="space-y-0.5">
             {CV.certifications.map((item) => (
               <li key={item}>{item}</li>

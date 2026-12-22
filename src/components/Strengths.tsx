@@ -28,7 +28,7 @@ export default function Strengths() {
           WHAT I BRING
         </p>
         <h2 className="mt-3 font-serif text-3xl font-black tracking-tight text-black dark:text-white sm:text-4xl">
-          Rare domain depth, full-stack range.
+          From ECU frames to production servers.
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {STRENGTHS.map((strength, index) => (

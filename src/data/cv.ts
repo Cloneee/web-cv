@@ -17,7 +17,7 @@ export const CV = {
   email: "contact@nguyenthanhhuy.io.vn",
   contactNote: "Please email first; phone and Zalo shared on request",
   linkedin: "https://www.linkedin.com/in/huy-nguy%E1%BB%85n-thanh-7a32b3212/",
-  website: "https://cv.nguyenthanhhuy.io.vn",
+  website: "https://portfolio.nguyenthanhhuy.io.vn",
 
   summary:
     "Software engineer specializing in automotive diagnostics and cross-platform systems, with experience spanning device communication, Android applications, SDKs, backend services and developer tooling. Built production systems from the ground up, including a secure automotive diagnostics platform and field tracing infrastructure that reduced critical bug turnaround from 3–5 days to under 24 hours. Experienced in technical leadership, protocol integration, security engineering and CI/CD across complex hardware-software environments.",
@@ -81,11 +81,13 @@ export const CV = {
     { label: "Languages", items: "TypeScript, JavaScript, Kotlin, Java, Rust, Go" },
     {
       label: "Frameworks",
-      items: "Angular, Ionic, React, Next.js, Node.js, Express, Kotlin Multiplatform, Tauri, Vitest, Karma",
+      items:
+        "Angular, Ionic, React, Next.js, Node.js, Express, Kotlin Multiplatform, Tauri, Vitest, Karma",
     },
     {
       label: "Data and infra",
-      items: "PostgreSQL, MariaDB, MongoDB, Redis, InfluxDB, SQLite, Docker, Nginx, Linux, Grafana, Loki",
+      items:
+        "PostgreSQL, MariaDB, MongoDB, Redis, InfluxDB, SQLite, Docker, Nginx, Linux, Grafana, Loki",
     },
   ],
 
@@ -98,10 +100,7 @@ export const CV = {
     },
   ],
 
-  certifications: ["AWS Certified Solutions Architect – Associate (SAA-C03) | In Progress"],
+  certifications: [] as string[],
 
-  languages: [
-    "Vietnamese: native",
-    "English: professional working proficiency (TOEIC 900)",
-  ],
+  languages: ["Vietnamese: native", "English: professional working proficiency (TOEIC 900)"],
 };

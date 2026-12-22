@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { renderCvMarkdown, renderLlmsTxt } from "./src/data/cvMarkdown.ts";
 import { buildJsonLd, renderRobotsTxt, renderSitemap } from "./src/data/seo.ts";
+import { CV } from "./src/data/cv.ts";
 
 const normalizeBasePath = (value: string): string => {
   const trimmedValue = value.trim();
@@ -60,16 +61,22 @@ function cvTextFiles(): Plugin {
 function structuredData(): Plugin {
   return {
     name: "structured-data",
-    transformIndexHtml(_html, ctx) {
+    transformIndexHtml(html, ctx) {
       const pagePath = ctx.path.replace(/index\.html$/, "");
-      return [
-        {
-          tag: "script",
-          attrs: { type: "application/ld+json" },
-          children: buildJsonLd(pagePath, buildDate),
-          injectTo: "head",
-        },
-      ];
+      const isPage = ctx.path.endsWith("index.html");
+      return {
+        html: html.replaceAll("%SITE_URL%", CV.website),
+        tags: isPage
+          ? [
+              {
+                tag: "script",
+                attrs: { type: "application/ld+json" },
+                children: buildJsonLd(pagePath, buildDate),
+                injectTo: "head",
+              },
+            ]
+          : [],
+      };
     },
   };
 }
@@ -127,6 +134,7 @@ export default defineConfig(({ mode }) => {
           main: resolve(import.meta.dirname, "index.html"),
           cv: resolve(import.meta.dirname, "cv/index.html"),
           fieldTracing: resolve(import.meta.dirname, "case-studies/field-tracing/index.html"),
+          notFound: resolve(import.meta.dirname, "404.html"),
         },
       },
     },

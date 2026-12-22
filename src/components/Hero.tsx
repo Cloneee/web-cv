@@ -1,6 +1,6 @@
 const QUICK_FACTS = [
-  { label: "FOCUS", value: "Systems & integration" },
-  { label: "ROLE", value: "Full stack engineer · Team lead" },
+  { label: "ROLE", value: "Software engineer · Team lead" },
+  { label: "COVERAGE", value: "85+ vehicle makes · 1,000+ field devices" },
   { label: "WORKS ACROSS", value: "Android · SDK · Desktop · Backend" },
   { label: "OPEN TO", value: "Remote · Hybrid · Relocation" },
 ];
@@ -18,9 +18,10 @@ export default function Hero() {
             I build the software between the vehicle and the technician.
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-gray-600 dark:text-neutral-300 sm:text-base md:mx-0">
-            Full stack engineer at Innova Electronics, a US-based automotive diagnostics company headquartered in California. I turn raw CAN and K-Line traffic, OEM
-            special functions and VCI hardware into tools workshops trust: from the protocol layer
-            and SDK up to the tablet app, desktop tooling and the servers behind them.
+            Full stack engineer at Innova Electronics, a US-based automotive diagnostics company
+            headquartered in California. I turn raw CAN and K-Line traffic, OEM special functions
+            and VCI hardware into tools workshops trust: from the protocol layer and SDK up to the
+            tablet app, desktop tooling and the servers behind them.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
@@ -42,6 +43,9 @@ export default function Hero() {
         <img
           src="/images/portrait.jpeg"
           alt="Portrait of Nguyen Thanh Huy, hand resting near the chin, black turtleneck, rimless glasses"
+          width={768}
+          height={1173}
+          fetchPriority="high"
           className="mx-auto w-full max-w-xs object-cover grayscale md:max-w-sm"
         />
       </div>

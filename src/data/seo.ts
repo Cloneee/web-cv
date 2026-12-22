@@ -15,7 +15,7 @@ export function buildJsonLd(pagePath: string, dateModified: string): string {
       "@id": `${CV.website}/#person`,
       name: CV.name,
       alternateName: ["Nguyễn Thanh Huy", "Huy Nguyen"],
-      jobTitle: currentJob.title,
+      jobTitle: CV.headline,
       description: CV.summary,
       image: `${CV.website}/images/portrait.jpeg`,
       url: CV.website,

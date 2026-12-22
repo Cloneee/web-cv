@@ -17,6 +17,8 @@ export default function TechStack({ activeTech, onSelectTech }: TechStackProps) 
       <button
         key={name}
         type="button"
+        title="Highlight related projects"
+        aria-pressed={isSelected}
         onClick={() => onSelectTech(name)}
         className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold tracking-wider transition ${
           isSelected
@@ -42,9 +44,6 @@ export default function TechStack({ activeTech, onSelectTech }: TechStackProps) 
         <h2 className="mt-3 font-serif text-3xl font-black tracking-tight text-black dark:text-white sm:text-4xl">
           Built for reliable, maintainable automotive software.
         </h2>
-        <p className="mt-3 text-xs text-gray-500 dark:text-neutral-400">
-          Click a chip to highlight related projects in Milestones. Click again to clear.
-        </p>
 
         <p className="mt-8 text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
           AUTOMOTIVE DOMAIN

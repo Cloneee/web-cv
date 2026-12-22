@@ -49,8 +49,18 @@ export const MILESTONES: MilestoneProject[] = [
     number: "1.",
     title: "BUILT THE FOUNDATION OF PASSTHRU TABLET DIAGNOSTICS",
     summary:
-      "Led the 4-person team and the technical architecture of the diagnostic core of the Android scan-tool tablet: VCI transport, session control and reconnects that hold up in real workshops.",
-    stack: ["Ionic", "Angular", "Java", "TypeScript", "OBD-II", "CAN", "K-Line", "OEM Special Functions", "VCI / BLE / USB"],
+      "Led the 4-person team and the technical architecture of the diagnostic core of the Android scan-tool tablet, covering 85+ vehicle makes: VCI transport, session control and reconnects that hold up in real workshops.",
+    stack: [
+      "Ionic",
+      "Angular",
+      "Java",
+      "TypeScript",
+      "OBD-II",
+      "CAN",
+      "K-Line",
+      "OEM Special Functions",
+      "VCI / BLE / USB",
+    ],
   },
   {
     id: "virtual-tool",
@@ -61,16 +71,24 @@ export const MILESTONES: MilestoneProject[] = [
     stack: ["Ionic", "Angular", "Express", "MariaDB", "Docker"],
   },
   {
-    id: "sdk-modernization",
+    id: "virtual-tool-security",
     number: "3.",
+    title: "SECURED THE VIRTUAL TOOL API",
+    summary:
+      "Wrote the API threat model, then built AES-256-GCM payload encryption, replay protection with fail-closed validation, Redis-backed rate limits and daily quotas.",
+    stack: ["Node.js", "Express", "Redis", "MariaDB"],
+  },
+  {
+    id: "sdk-modernization",
+    number: "4.",
     title: "CONTRIBUTED TO PASSTHRU SDK ARCHITECTURE MODERNIZATION",
     summary:
-      "Moved legacy SDK flows to Kotlin with cleaner module boundaries, ready for Kotlin Multiplatform and new hardware generations.",
+      "Moved legacy SDK flows to Kotlin with cleaner module boundaries, ready for Kotlin Multiplatform and new hardware generations. Wrote 230+ of the protocol library's 640 tests.",
     stack: ["Kotlin", "KMP", "OBD-II", "CAN"],
   },
   {
     id: "internal-tools",
-    number: "4.",
+    number: "5.",
     title: "BUILT FIELD LOGGING, TRACING AND LAB TOOLING",
     summary:
       "Built the logging and tracing system and the lab tools QA, support and firmware use to reproduce field bugs, cutting critical fixes from 3–5 days to under 24 hours.",
@@ -78,15 +96,15 @@ export const MILESTONES: MilestoneProject[] = [
   },
   {
     id: "system-admin-infrastructure",
-    number: "5.",
-    title: "OPERATED COMPANY LOCAL SERVER AND NETWORK INFRASTRUCTURE",
+    number: "6.",
+    title: "BUILT THE DELIVERY PIPELINE AND THE SERVERS BEHIND IT",
     summary:
-      "Ran the office Linux servers and network that the team's tools and environments depend on.",
-    stack: ["Linux", "Docker", "Nginx", "Grafana", "Networking"],
+      "Multi-architecture Docker builds with Kaniko, release candidates promoted without rebuilding, signed auto-updates and Grafana/Loki observability, on office Linux servers and network I run.",
+    stack: ["Docker", "Linux", "Nginx", "Grafana", "Networking"],
   },
   {
     id: "kie-performance",
-    number: "6.",
+    number: "7.",
     title: "MADE A REAL-TIME WEB PRODUCT UP TO 15X FASTER",
     summary:
       "At Kie.IO, stress-tested the servers with k6, found that each submission ran its own database insert, and queued submissions in Redis to save them in one batch.",

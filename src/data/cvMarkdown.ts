@@ -42,7 +42,9 @@ export function renderCvMarkdown(): string {
     ]),
     "",
   );
-  lines.push("## Certifications", "", ...CV.certifications.map((c) => `- ${c}`), "");
+  if (CV.certifications.length) {
+    lines.push("## Certifications", "", ...CV.certifications.map((c) => `- ${c}`), "");
+  }
   lines.push("## Languages", "", ...CV.languages.map((l) => `- ${l}`), "");
 
   return lines.join("\n");
