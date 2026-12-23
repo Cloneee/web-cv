@@ -32,3 +32,62 @@ html.dark body {
     cursor: pointer;
   }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .intro {
+    animation: intro 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0ms) backwards;
+  }
+
+  /* Translate only: starting the headline at opacity 0 would delay LCP */
+  .intro-headline {
+    animation: slide-up 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .status-ping {
+    animation: status-ping 1.8s ease-out 600ms 3 backwards;
+  }
+
+  /* Paused rather than opacity: 0, so transition-all and the tech filter opacity don't interfere */
+  .reveal[data-reveal] {
+    animation: reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards paused;
+  }
+
+  .reveal[data-reveal="shown"] {
+    animation-play-state: running;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes intro {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    translate: 0 14px;
+  }
+}
+
+@keyframes status-ping {
+  from {
+    opacity: 0.6;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}

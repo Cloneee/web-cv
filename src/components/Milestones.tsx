@@ -29,7 +29,7 @@ export default function Milestones({
         {MILESTONES.map((milestone, index) => (
           <article
             key={milestone.id}
-            className={`${spanClass(index, MILESTONES.length)} rounded-2xl border border-transparent p-6 transition-all duration-200 ${
+            className={`${spanClass(index, MILESTONES.length)} reveal rounded-2xl border border-transparent p-6 transition-all duration-200 ${
               activeTech && !milestone.stack.includes(activeTech) ? "opacity-35" : "opacity-100"
             }`}
           >

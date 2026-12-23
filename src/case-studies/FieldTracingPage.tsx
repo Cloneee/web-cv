@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ScrollToTopButton from "../components/ScrollToTopButton";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useThemeMode } from "../hooks/useThemeMode";
 
 const META = [
@@ -117,7 +118,7 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="border-t border-gray-100 pt-12 dark:border-white/10">
+    <section className="reveal border-t border-gray-100 pt-12 dark:border-white/10">
       <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
         {number}
       </p>
@@ -151,6 +152,7 @@ function Strong({ children }: { children: ReactNode }) {
 
 export default function FieldTracingPage() {
   const [themeMode, setThemeMode] = useThemeMode();
+  useScrollReveal();
 
   return (
     <div className="min-h-screen bg-white text-black transition-colors dark:bg-neutral-950 dark:text-neutral-100">

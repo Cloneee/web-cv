@@ -7,11 +7,13 @@ import TechStack from "./components/TechStack";
 import Milestones from "./components/Milestones";
 import Footer from "./components/Footer";
 import ScrollToTopButton from "./components/ScrollToTopButton";
+import { useScrollReveal } from "./hooks/useScrollReveal";
 import { useThemeMode } from "./hooks/useThemeMode";
 
 function App() {
   const [activeTech, setActiveTech] = useState<string | null>(null);
   const [themeMode, setThemeMode] = useThemeMode();
+  useScrollReveal();
 
   const handleSelectTech = (tech: string) => {
     setActiveTech((current) => (current === tech ? null : tech));

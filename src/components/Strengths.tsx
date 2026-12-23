@@ -24,17 +24,17 @@ export default function Strengths() {
       className="border-t border-gray-100 px-6 py-16 dark:border-white/10 sm:px-10 md:px-16 md:py-24"
     >
       <div className="mx-auto max-w-5xl">
-        <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
+        <p className="reveal text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
           WHAT I BRING
         </p>
-        <h2 className="mt-3 font-serif text-3xl font-black tracking-tight text-black dark:text-white sm:text-4xl">
+        <h2 className="reveal mt-3 font-serif text-3xl font-black tracking-tight text-black dark:text-white sm:text-4xl">
           From ECU frames to production servers.
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {STRENGTHS.map((strength, index) => (
             <article
               key={strength.title}
-              className="rounded-2xl border border-black/10 p-6 dark:border-white/10"
+              className="reveal rounded-2xl border border-black/10 p-6 transition-colors duration-200 hover:border-black/40 dark:border-white/10 dark:hover:border-white/40"
             >
               <span className="font-serif text-sm font-black text-gray-400 dark:text-neutral-500">
                 0{index + 1}

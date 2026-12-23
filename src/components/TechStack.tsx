@@ -38,28 +38,28 @@ export default function TechStack({ activeTech, onSelectTech }: TechStackProps) 
       className="border-t border-gray-100 px-6 py-16 dark:border-white/10 sm:px-10 md:px-16 md:py-24"
     >
       <div className="mx-auto max-w-4xl">
-        <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
+        <p className="reveal text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
           CORE TECH STACK
         </p>
-        <h2 className="mt-3 font-serif text-3xl font-black tracking-tight text-black dark:text-white sm:text-4xl">
+        <h2 className="reveal mt-3 font-serif text-3xl font-black tracking-tight text-black dark:text-white sm:text-4xl">
           Built for reliable, maintainable automotive software.
         </h2>
 
-        <p className="mt-8 text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
+        <p className="reveal mt-8 text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
           AUTOMOTIVE DOMAIN
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="reveal mt-4 flex flex-wrap gap-3">
           {domain.map((tech) => renderChip(tech.name))}
         </div>
 
-        <p className="mt-10 text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
+        <p className="reveal mt-10 text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
           LANGUAGES
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="reveal mt-4 flex flex-wrap gap-3">
           {languages.map((tech) => renderChip(tech.name, tech.iconClass))}
         </div>
 
-        <div className="mt-10">
+        <div className="reveal mt-10">
           <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
             FRAMEWORKS AND TOOLS
           </p>

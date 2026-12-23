@@ -28,18 +28,18 @@ export default function CaseStudy() {
       className="border-t border-gray-100 px-6 py-16 dark:border-white/10 sm:px-10 md:px-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
-        <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
+        <p className="reveal text-xs font-semibold tracking-[0.2em] text-gray-500 dark:text-neutral-400">
           HOW I FIX FIELD BUGS
         </p>
-        <h2 className="mt-3 font-serif text-3xl font-black tracking-tight text-black dark:text-white sm:text-4xl">
+        <h2 className="reveal mt-3 font-serif text-3xl font-black tracking-tight text-black dark:text-white sm:text-4xl">
           From customer report to hotfix in under 24 hours.
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-neutral-300">
+        <p className="reveal mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-neutral-300">
           It used to take 3–5 days. The logging and tracing system I designed turns a vague report
           into the exact failing command.
         </p>
 
-        <ol className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/10 dark:border-white/10 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="reveal mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/10 dark:border-white/10 dark:bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map((step, index) => (
             <li
               key={step.title}
@@ -60,9 +60,12 @@ export default function CaseStudy() {
 
         <a
           href="/case-studies/field-tracing/"
-          className="mt-8 inline-block rounded-full border border-black px-6 py-3 text-xs font-semibold tracking-wider transition-colors hover:bg-black hover:text-white dark:border-white dark:hover:bg-white dark:hover:text-black"
+          className="group mt-8 inline-block rounded-full border border-black px-6 py-3 text-xs font-semibold tracking-wider transition-colors hover:bg-black hover:text-white dark:border-white dark:hover:bg-white dark:hover:text-black"
         >
-          READ THE FULL CASE STUDY →
+          READ THE FULL CASE STUDY{" "}
+          <span className="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-1">
+            →
+          </span>
         </a>
       </div>
     </section>
