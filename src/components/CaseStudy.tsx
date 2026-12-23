@@ -13,7 +13,7 @@ const STEPS = [
   },
   {
     title: "Reproduce",
-    body: "Send the same command in the lab with our own tooling, without the customer's car.",
+    body: "Repeat the user's steps in the app, or replay the raw bytes to the VCI, against a simulated ECU.",
   },
   {
     title: "Hotfix",

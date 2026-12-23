@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ScrollToTopButton from "../components/ScrollToTopButton";
+import ArchitectureDiagram from "./ArchitectureDiagram";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useThemeMode } from "../hooks/useThemeMode";
 
@@ -20,30 +21,6 @@ const AT_A_GLANCE = [
   { value: "< 24 h", label: "critical field-bug turnaround after" },
   { value: "3", label: "correlated trace streams per session" },
 ];
-
-const ARCHITECTURE = `FIELD · diagnostic tablet
-─────────────────────────────────────────────────────────────────
-  UI layer ──────► tracker    clicks, swipes, 27 screen snapshots
-                              (redacted, input fields never recorded)
-  App services ──► logs       session context, device health,
-                              operations with opId, errors      AES-256
-  VCI stream ────► commands   TX/RX frames, CAN and non-CAN,
-                              firmware timestamps               AES-256
-                     │
-          per-session files, 1 s flush queue with retries
-                     │
-   auto-upload: online + no vehicle connected, oldest first,
-   3 retries, deleted locally on success
-                     ▼
-LAB · engineering workflow
-─────────────────────────────────────────────────────────────────
-  Logger Utility ─ decrypt · beautify · search · live ADB tail
-                     │
-                     ▼  exact failing command identified
-  Command Sender ─ ADB forward / TCP ─► tablet ─► VCI
-                     │
-                     ▼
-          reproduced without the customer's vehicle`;
 
 const STREAMS = [
   {
@@ -97,6 +74,7 @@ const CONTRIBUTIONS = [
   "Wrote most of the logging module in the tablet app (130 of its 155 commits): tracker, command capture, session context, file queue and upload service.",
   "Wrote the raw-command parsing that feeds ECU frames into the trace.",
   "Built the Logger Utility and the Command Sender desktop apps (about 95% of their commits) and the Rust decrypt CLI.",
+  "Contributed to the early architecture planning for the cloud side and mentored on it; the final solution was designed and built by another team.",
   "Prototyped a Kotlin serial-to-TCP bridge so lab tools can reach a VCI over USB serial; not yet validated on production hardware.",
 ];
 
@@ -267,15 +245,13 @@ export default function FieldTracingPage() {
 
             <Section number="02" title="Architecture">
               <p>
-                Two halves: trace capture on the tablet in the field, and tooling in the lab that
-                turns a trace into a reproduction.
+                Three parts: trace capture on the tablet in the field, a cloud server that stores the
+                sessions, and tooling in the lab that turns a trace into a reproduction.
               </p>
               <figure>
-                <pre className="overflow-x-auto rounded-2xl border border-black/10 bg-gray-50 p-5 font-mono text-[11.5px] leading-relaxed text-gray-800 dark:border-white/10 dark:bg-neutral-900 dark:text-neutral-200">
-                  {ARCHITECTURE}
-                </pre>
+                <ArchitectureDiagram />
                 <figcaption className="mt-2 text-xs text-gray-500 dark:text-neutral-400">
-                  Functional flow only; deployment topology and backend details are omitted.
+                  Functional flow only; cloud internals are omitted.
                 </figcaption>
               </figure>
 
@@ -336,11 +312,21 @@ export default function FieldTracingPage() {
               </p>
               <p>
                 <Strong>Command Sender</Strong> (Tauri 2, Rust, React). Sends raw hex commands to
-                the tablet over TCP through ADB port forwarding, so the lab can replay the exact
-                command from a trace against a real VCI. It reconnects with backoff, runs scripted
+                the tablet over TCP through ADB port forwarding, so the lab can replay the exact bytes from a trace on a real VCI. It checks the VCI
+                middleware and firmware, not the app flow. It reconnects with backoff, runs scripted
                 scenarios and reports DTC read success rates, flashes firmware, mirrors the tablet
                 screen through scrcpy and exposes a token-protected local API for automation. It
                 ships signed auto-updates.
+              </p>
+              <p>
+                <Strong>ECU simulation</Strong>. Stands in for the vehicle on the bench: the VCI talks to
+                the simulated ECU, so tool behavior can be checked without the car. I use it in this
+                workflow but did not build it.
+              </p>
+              <p>
+                <Strong>App-flow reproduction</Strong>. When the trace points at the app, an engineer
+                repeats the tracker's steps on a tablet connected to the same simulation. This is
+                still manual; automating it from the tracker file is the next step.
               </p>
               <p>
                 <Strong>Serial-to-TCP bridge</Strong> (Kotlin, Android). A prototype that bridges
@@ -371,8 +357,10 @@ export default function FieldTracingPage() {
               </p>
               <Subheading>Make the lab independent of the vehicle</Subheading>
               <p>
-                A trace is only useful if someone can act on it. The Command Sender closes the loop:
-                find the failing command in the trace, send it again on the bench, confirm the fix.
+                A trace is only useful if someone can act on it. If the failure is in the app flow, an engineer repeats the tracker's steps in the app. If
+                it is in the VCI middleware or firmware, the Command Sender replays the exact bytes.
+                Both run with an ECU simulation in place of the vehicle, and both can confirm the
+                fix.
               </p>
             </Section>
 
@@ -399,8 +387,8 @@ export default function FieldTracingPage() {
               </div>
               <p>
                 The bigger change was the workflow. A critical report now arrives with the session
-                already uploaded: open it, follow the taps to the failing ECU command, replay it in
-                the lab, ship a hotfix. Critical field bugs went from 3–5 days to under 24 hours.
+                already uploaded: open it, follow the taps to the failing step or ECU command, reproduce it in the lab through the
+                app or the Command Sender, ship a hotfix. Critical field bugs went from 3–5 days to under 24 hours.
               </p>
             </Section>
 
